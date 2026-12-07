@@ -1,0 +1,18 @@
+Magnitud,Valor
+"Z centro final, referencia",1.0555650858294539
+"Z centro final, PR",1.0324124758190825
+Desv. PR vs ref (%),-2.193385355501624
+Desv. ideal vs ref (%),-5.264013235696527
+Max |Z_centro - Z_pared| (PR),0.0002671539747469698
+P objetivo (MPa),9.26155343380443
+t* PR (s),1026.9340525280531
+Masa segun ideal (g),21.07966
+Masa segun PR (g),20.774875882642515
+Sobreestimacion ideal (g),0.30478411735748523
+Sobreestimacion ideal (%),1.4670803285623164
+AAD presion vs Xiao (%),5.24744795163582
+MAE T centro (K),1.4925158906610438
+MAE T mitad (K),0.9792949595914516
+MAE T pared (K),1.5066771012319957
+Error pico T centro (K),-0.6045778062507452
+Trabajo de compresion ε_b·V·ΔP (kJ),11.280559204024579

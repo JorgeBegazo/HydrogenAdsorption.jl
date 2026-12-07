@@ -13,7 +13,10 @@ export IsothermParameters, MDAParameters, DAParameters, MaterialProperties, Geom
     adsorption_isotherm, isosteric_heat_of_adsorption, MDA_adsorption!, dae_setup
 
 include("equations_of_state.jl")
-export ideal_gas_equation
+export ideal_gas_equation, cyl_avg
+
+include("peng_robinson.jl")
+export peng_robinson_equation, peng_robinson_Z, PengRobinsonParameters, PR_H2, Tbeta_PR
 
 """
 Function to compute the heat equations for the adsorption system.
@@ -28,7 +31,7 @@ Function to compute the heat equations for the adsorption system.
 # Outputs:
 - `dT`: Rate of change of temperature vector
 """
-function heat_equation(materialProps::MaterialProperties, geometricParams::GeometricParameters, operationalParams::OperationalParameters, u, du, dH)
+function heat_equation(materialProps::MaterialProperties, geometricParams::GeometricParameters, operationalParams::OperationalParameters, u, du, dH; Tβ = 1.0)
     # Unpack parameters
     # Material properties
     ρₛ = materialProps.ρₛ
@@ -58,19 +61,26 @@ function heat_equation(materialProps::MaterialProperties, geometricParams::Geome
     T_wall = u[3*n_r+3] # Tank wall temperature
 
     # Prueba dividiendo por dV
-    dT_cte_term = 1 .* (mₛ .* cₛ ./ V .+ ρ .* ε_b .* cᵥ .+ nₐ .* mₛ .* M_H2 ./ V .* cᵥ)
+    dT_cte_term = 1 .* (mₛ .* cₛ ./ V .+ ρ .* ε_b .* cₚ.+ nₐ .* mₛ .* M_H2 ./ V .* cᵥ)
+
 
     # Q_conductive = 2 .* π .* L .* dr ./ R_T .* A * T # Conductive heat transfer term
     Q_conductive = A * T .- b # Conductive heat transfer term
     Q_adsorptive = mₛ / V .* dH .* du[n_r+1:2*n_r] # Adsorptive heat transfer term
     # Q_mass_flow = m_in .* cₚ .* (T_H2 .- T) # Mass flow heat transfer term
     Q_mass_flow = m_in / V .* cₚ .* (T_H2 .- T) # Mass flow heat transfer term
+
+    # Se agrega el término de compresión
+    dPdt = du[2*n_r+2] 
+    Q_compression = ε_b .* Tβ .* dPdt
+         
+
     # avg_Q_mass_flow = mean(Q_mass_flow)
     #println("Q_mass_flow: $(avg_Q_mass_flow) W/m³")
     #println("Q_conductive: $(mean(Q_conductive)) W/m³")
     #println("Q_adsorptive: $(mean(Q_adsorptive)) W/m³") 
 
-    dT = 1 ./ (dT_cte_term) .* (1 * Q_conductive .+ 1 * Q_adsorptive .+ 1 * Q_mass_flow)
+    dT = 1 ./ (dT_cte_term) .* (1 * Q_conductive .+ 1 * Q_adsorptive .+ 1 * Q_mass_flow .+ Q_compression)
 
     #println("Denominador: $dT_cte_term")
     #println("Numerador: $(A * T + mₛ .* dH .* du[n_r+1:2*n_r] .+ m_in .* cₚ .* (T_H2 .- T))")

@@ -117,11 +117,21 @@ src/HydrogenAdsorption.jl
 ### Uso en el código: 
 Para incoporar cambios, escribir código y función de PR, además de agregar el término de compresión. Además, de generar gráficos para el posterior análisis
 
+Explicaciones conceptuales
 
-### Otros usos (prompts adjuntos)
+Lectura y análisis del artículo de Conradie, Blanco y Huerta: estructura del modelo, ecuaciones y supuestos.
+Física del modelo: forma entálpica del balance de energía y uso de cₚ, término de compresión y factor Tβ, promedio cilíndrico (cyl_avg), condiciones de borde y modelo de pared.
+Comportamiento de Peng–Robinson para H₂ y sus limitaciones a 77 K.
+Interpretación de resultados: Z, error en masa, convergencia de grilla, validación y sensibilidad.
+
+Apoyo en la escritura y el formato
+
+Estructura sugerida para modelo.md.
+Transcripción a Markdown de las ecuaciones de Peng–Robinson.
+Revisión de la tabla de la sección 3 de README.
 
 
 
-### Prompts
+
 
 

@@ -6,19 +6,19 @@ Este proyecto implementa un modelo transiente 1-D de forma radial para simular l
 
 ### 1.1. Geometría
 
-El estanque se representa como un cilindro de longitud \(L\), radio interno \(R_T\) y pared de espesor \(e\).
+El estanque se representa como un cilindro de longitud $L$, radio interno $R_T$ y pared de espesor $e$.
 
 El área lateral interna es:
 
-\[
+$$
 A_i=2\pi R_T L
-\]
+$$
 
 El área lateral externa es:
 
-\[
+$$
 A_o=2\pi(R_T+e)L
-\]
+$$
 
 
 ### 1.2. Fases
@@ -30,9 +30,9 @@ El hidrógeno se encuentra presente en dos fases.
 
 La masa total almacenada corresponde a la suma de ambas contribuciones:
 
-\[
+$$
 m_{\mathrm{H_2,total}}=m_{\mathrm{H_2,gas}}+m_{\mathrm{H_2,ads}}
-\]
+$$
 
 
 ## 2. Supuestos
@@ -51,82 +51,82 @@ Se utilizaron los parámetros de Conradie en su código [1]
 
 | Variable | Símbolo | Unidad | Descripción |
 |---|---|---|---|
-| Temperatura del lecho | \(T_i\) | K | Temperatura en el nodo \(i\) |
-| Cantidad adsorbida | \(n_{a,i}\) | mol/kg | fase adsorbida|
-| Densidad gaseosa | \(\rho_i\) | kg/m^3 | Densidad del hidrógeno en el nodo \(i\) |
-| Densidad gaseosa media | \(\bar{\rho}\) | kg/m^3 | Variable global |
-| Presión | \(P\) | Pa | Presión global |
-| Temperatura de pared | \(T_{\mathrm{wall}}\) | K | Temperatura media de la pared |
-| Densidad del adsorbente | \(\rho_s\) | 517.6 | kg/m^3 |
-| Capacidad calorífica del adsorbente | \(c_s\) | 825 | J/(kg K) |
-| Masa de adsorbente | \(m_s\) | 0.671 | kg |
-| Conductividad térmica del adsorbente | \(k_s\) | 0.646 | W/(m K) |
-| Porosidad del lecho | \(\varepsilon_b\) | 0.49 | — |
-| Capacidad calorífica del hidrógeno a presión constante | \(c_p\) | 14700 | J/(kg K) |
-| Capacidad calorífica del hidrógeno a volumen constante | \(c_v\) | 10134 | J/(kg K) |
-| Masa molar del hidrógeno | \(M_{\mathrm{H_2}}\) | \(2.0159\times10^{-3}\) | kg/mol |
-| Constante universal de los gases | \(R\) | 8.314 | J/(mol K) |
-| Conductividad térmica del hidrógeno | \(k_g\) | 0.206 | W/(m K) |
-| Caudal másico de entrada | \(\dot m_{\mathrm{in}}\) | \(2.023\times10^{-5}\) | kg/s |
-| Temperatura de alimentación | \(T_{\mathrm{H_2}}\) | 297.6 | K |
-| Temperatura ambiente | \(T_{\mathrm{air}}\) | 282.5 | K |
-| Coeficiente de transferencia de calor externo | \(U\) | 36 | W/(m^2 K) |
-| Masa de la pared | \(m_{\mathrm{wall}}\) | 3.714 | kg |
-| Capacidad calorífica de la pared | \(c_{\mathrm{wall}}\) | 468 | J/(kg K) |
-| Conductividad térmica de la pared | \(k_{\mathrm{wall}}\) | 13 | W/(m K) |
+| Temperatura del lecho | $T_i$ | K | Temperatura en el nodo $i$ |
+| Cantidad adsorbida | $n_{a,i}$ | mol/kg | fase adsorbida|
+| Densidad gaseosa | $\rho_i$ | kg/m^3 | Densidad del hidrógeno en el nodo $i$ |
+| Densidad gaseosa media | $\bar{\rho}$ | kg/m^3 | Variable global |
+| Presión | $P$ | Pa | Presión global |
+| Temperatura de pared | $T_{\mathrm{wall}}$ | K | Temperatura media de la pared |
+| Densidad del adsorbente | $\rho_s$ | 517.6 | kg/m^3 |
+| Capacidad calorífica del adsorbente | $c_s$ | 825 | J/(kg K) |
+| Masa de adsorbente | $m_s$ | 0.671 | kg |
+| Conductividad térmica del adsorbente | $k_s$ | 0.646 | W/(m K) |
+| Porosidad del lecho | $\varepsilon_b$ | 0.49 | — |
+| Capacidad calorífica del hidrógeno a presión constante | $c_p$ | 14700 | J/(kg K) |
+| Capacidad calorífica del hidrógeno a volumen constante | $c_v$ | 10134 | J/(kg K) |
+| Masa molar del hidrógeno | $M_{\mathrm{H_2}}$ | $2.0159\times10^{-3}$ | kg/mol |
+| Constante universal de los gases | $R$ | 8.314 | J/(mol K) |
+| Conductividad térmica del hidrógeno | $k_g$ | 0.206 | W/(m K) |
+| Caudal másico de entrada | $\dot m_{\mathrm{in}}$ | $2.023\times10^{-5}$ | kg/s |
+| Temperatura de alimentación | $T_{\mathrm{H_2}}$ | 297.6 | K |
+| Temperatura ambiente | $T_{\mathrm{air}}$ | 282.5 | K |
+| Coeficiente de transferencia de calor externo | $U$ | 36 | W/(m^2 K) |
+| Masa de la pared | $m_{\mathrm{wall}}$ | 3.714 | kg |
+| Capacidad calorífica de la pared | $c_{\mathrm{wall}}$ | 468 | J/(kg K) |
+| Conductividad térmica de la pared | $k_{\mathrm{wall}}$ | 13 | W/(m K) |
 
 
 La conductividad térmica efectiva del lecho se calcula mediante:
 
-\[
+$$
 k_{\mathrm{eff}}=k_s(1-\varepsilon_b)+k_g\varepsilon_b
-\]
+$$
 
 ## 4. Modelo matemático
 
 ### 4.1. Isoterma de adsorción
 
-El equilibrio de adsorción se modela mediante una isoterma modificada de Dubinin–Astakhov (MDA). Sus parámetros incluyen \(n_0=71.6\ \mathrm{mol/kg}\), \(p_0=1470\ \mathrm{MPa}\), \(\alpha=3080\ \mathrm{J/mol}\), \(\beta=18.9\ \mathrm{J/(mol\,K)}\) y \(m=2\). 
+El equilibrio de adsorción se modela mediante una isoterma modificada de Dubinin–Astakhov (MDA). Sus parámetros incluyen $n_0=71.6\ \mathrm{mol/kg}$, $p_0=1470\ \mathrm{MPa}$, $\alpha=3080\ \mathrm{J/mol}$, $\beta=18.9\ \mathrm{J/(mol\,K)}$ y $m=2$. 
 
 ### 4.2. Balance global de masa
 
 La acumulación de hidrógeno gaseoso considera la corriente de entrada y la fase adsorbida:
 
-\[
+$$
 \frac{d\bar{\rho}}{dt}
 =
 \frac{\dot m_{\mathrm{in}}}{V\varepsilon_b}
 -
 \frac{\rho_s(1-\varepsilon_b)M_{\mathrm{H_2}}}{\varepsilon_b}
 \frac{d\bar n_a}{dt}
-\]
+$$
 
 La adsorción media se saca integrnado de forma radial
 
-\[
+$$
 \frac{d\bar n_a}{dt}
 =
 \frac{2}{R_T^2}
 \int_0^{R_T}\frac{\partial n_a}{\partial t}r\,dr
-\]
+$$
 
 La masa almacenada se calcula como:
 
-\[
+$$
 m_{\mathrm{gas}}=\bar{\rho}V\varepsilon_b
-\]
+$$
 
-\[
+$$
 m_{\mathrm{ads}}=\bar n_a\rho_s(1-\varepsilon_b)VM_{\mathrm{H_2}}
-\]
+$$
 
-\[
+$$
 m_{\mathrm{total}}=m_{\mathrm{gas}}+m_{\mathrm{ads}}
-\]
+$$
 
 ### 4.3. Balance de energía del lecho
 
-\[
+$$
 \frac{dT_i}{dt}
 =
 \frac{
@@ -135,37 +135,37 @@ Q_{\mathrm{cond},i}
 +Q_{\mathrm{in},i}
 +Q_{\mathrm{comp}}
 }{C_{\mathrm{eff},i}}
-\]
+$$
 
 con:
 
-\[
+$$
 C_{\mathrm{eff},i}
 =
 \frac{m_sc_s}{V}
 +\rho_i\varepsilon_b c_p
 +\frac{n_{a,i}m_sM_{\mathrm{H_2}}}{V}c_v
-\]
+$$
 
-\[
+$$
 Q_{\mathrm{cond},i}=A_iT_i-b_i
-\]
+$$
 
-\[
+$$
 Q_{\mathrm{ads},i}
 =\frac{m_s}{V}\Delta H_{\mathrm{ads},i}
 \frac{dn_{a,i}}{dt}
-\]
+$$
 
-\[
+$$
 Q_{\mathrm{in},i}
 =\frac{\dot m_{\mathrm{in}}}{V}c_p(T_{\mathrm{H_2}}-T_i)
-\]
+$$
 
-\[
+$$
 Q_{\mathrm{comp}}
 =\varepsilon_bT_\beta\frac{dP}{dt}
-\]
+$$
 
 ### 4.4. Ecuación de estado
 
@@ -173,9 +173,9 @@ El modelo permite cambiar entre ambas ecuaciones de estado:
 
 Para gas ideal:
 
-\[
+$$
 P=\rho\frac{R}{M_{\mathrm{H_2}}}T
-\]
+$$
 
 La opción Peng–Robinson se implementa en `peng_robinson.jl`, con todos los cálculos relevantes para esta operación. 
 
@@ -185,28 +185,28 @@ En el centro del estanque se aplica la condición de simetría. En la interfaz d
 
 La pared se modela mediante a una ecuación externa propia, considerando la conductividad térmica
 
-\[
+$$
 \frac{dT_{\mathrm{wall}}}{dt}
 =
 \frac{Q_{\mathrm{bed}}-Q_{\mathrm{wall}}}
 {m_{\mathrm{wall}}c_{\mathrm{wall}}}
-\]
+$$
 
-donde \(Q_{\mathrm{bed}}\) representa el intercambio térmico con el lecho y \(Q_{\mathrm{wall}}\) la transferencia de calor hacia el ambiente.
+donde $Q_{\mathrm{bed}}$ representa el intercambio térmico con el lecho y $Q_{\mathrm{wall}}$ la transferencia de calor hacia el ambiente.
 
 ## 5. DAE
 
 El sistema se implementa con la función adsorption!
 
-\[
+$$
 \boxed{
 F(t,u,\dot u)=0
 }
-\]
+$$
 
 El vector de variables:
 
-\[
+$$
 u=
 \begin{bmatrix}
 T_1,\ldots,T_{n_r},
@@ -216,31 +216,30 @@ P,
 \rho_1,\ldots,\rho_{n_r},
 T_{\mathrm{wall}}
 \end{bmatrix}^{\mathsf T}
-\]
+$$
 
 
 ## 6. Método numérico
 
 El término radial se discretiza mediante a una malla con difernecia entre nodos de:
 
-\[
+$$
 \Delta r=\left(\frac{1}{2}\right)^{K_{\mathrm{DR}}}0.0025
-\]
+$$
 
 Con (caso base):
 
-\[
+$$
 K_{\mathrm{DR}}=2
-\]
+$$
 
 El número de nodos se determina a partir de coefficient_matrix. El problema se resuelve con IDA de SUNDIALS. Los parámetros son:
 
 | Parámetro | Valor |
 |---|---:|
-| Integrador | IDA |
 | Solver lineal | LapackDense |
-| Tolerancia relativa | \(10^{-6}\) |
-| Tolerancia absoluta | \(10^{-8}\) |
+| Tolerancia relativa | $10^{-6}$ |
+| Tolerancia absoluta | $10^{-8}$ |
 | Intervalo guardado | 1 s |
 | Tiempo final | 1042 s |
 
@@ -255,43 +254,42 @@ Después de resolver el sistema, se obtiene la siguiente indformación:
 
 
 
-
-## 8. Resumen de variables
+## 8. Resumen de parámetros
 
 | Símbolo | Descripción | Unidad |
 |---|---|---|
-| \(A_i\) | Área lateral interna del estanque | m² |
-| \(A_o\) | Área lateral externa del estanque | m² |
-| \(c_p\) | Capacidad calorífica a presión constante | J/(kg·K) |
-| \(c_v\) | Capacidad calorífica a volumen constante | J/(kg·K) |
-| \(c_s\) | Capacidad calorífica del adsorbente | J/(kg·K) |
-| \(e\) | Espesor de la pared | m |
-| \(k_{\mathrm{eff}}\) | Conductividad térmica efectiva del lecho | W/(m·K) |
-| \(k_g\) | Conductividad térmica del hidrógeno | W/(m·K) |
-| \(k_s\) | Conductividad térmica del adsorbente | W/(m·K) |
-| \(k_{\mathrm{wall}}\) | Conductividad térmica de la pared | W/(m·K) |
-| \(L\) | Longitud del estanque | m |
-| \(m_s\) | Masa de adsorbente | kg |
-| \(m_{\mathrm{H_2,gas}}\) | Masa de hidrógeno gaseoso | kg |
-| \(m_{\mathrm{H_2,ads}}\) | Masa de hidrógeno adsorbido | kg |
-| \(M_{\mathrm{H_2}}\) | Masa molar del hidrógeno | kg/mol |
-| \(n_a\) | Cantidad adsorbida por unidad de masa de adsorbente | mol/kg |
-| \(n_r\) | Número de nodos radiales | — |
-| \(P\) | Presión del estanque | Pa |
-| \(Q\) | Término de transferencia de calor por unidad de volumen cuando así lo define el código | W/m³ |
-| \(R\) | Constante universal de los gases | J/(mol·K) |
-| \(R_T\) | Radio interno del estanque | m |
-| \(T\) | Temperatura del lecho | K |
-| \(T_{\mathrm{air}}\) | Temperatura ambiente | K |
-| \(T_{\mathrm{H_2}}\) | Temperatura de alimentación del hidrógeno | K |
-| \(T_{\mathrm{wall}}\) | Temperatura media de la pared | K |
-| \(U\) | Coeficiente de transferencia de calor externo | W/(m²·K) |
-| \(V\) | Volumen interno del estanque | m³ |
-| \(\dot m_{\mathrm{in}}\) | Caudal másico de hidrógeno de entrada | kg/s |
-| \(\rho\) | Densidad del hidrógeno gaseoso | kg/m³ |
-| \(\rho_s\) | Densidad del adsorbente | kg/m³ |
-| \(\varepsilon_b\) | Porosidad del lecho | — |
-| \(\Delta H_{\mathrm{ads}}\) | Calor isostérico de adsorción según la convención de la implementación | J/mol |
+| $A_i$ | Área lateral interna del estanque | m² |
+| $A_o$ | Área lateral externa del estanque | m² |
+| $c_p$ | Capacidad calorífica a presión constante | J/(kg·K) |
+| $c_v$ | Capacidad calorífica a volumen constante | J/(kg·K) |
+| $c_s$ | Capacidad calorífica del adsorbente | J/(kg·K) |
+| $e$ | Espesor de la pared | m |
+| $k_{\mathrm{eff}}$ | Conductividad térmica efectiva del lecho | W/(m·K) |
+| $k_g$ | Conductividad térmica del hidrógeno | W/(m·K) |
+| $k_s$ | Conductividad térmica del adsorbente | W/(m·K) |
+| $k_{\mathrm{wall}}$ | Conductividad térmica de la pared | W/(m·K) |
+| $L$ | Longitud del estanque | m |
+| $m_s$ | Masa de adsorbente | kg |
+| $m_{\mathrm{H_2,gas}}$ | Masa de hidrógeno gaseoso | kg |
+| $m_{\mathrm{H_2,ads}}$ | Masa de hidrógeno adsorbido | kg |
+| $M_{\mathrm{H_2}}$ | Masa molar del hidrógeno | kg/mol |
+| $n_a$ | Cantidad adsorbida por unidad de masa de adsorbente | mol/kg |
+| $n_r$ | Número de nodos radiales | — |
+| $P$ | Presión del estanque | Pa |
+| $Q$ | Término de transferencia de calor por unidad de volumen cuando así lo define el código | W/m³ |
+| $R$ | Constante universal de los gases | J/(mol·K) |
+| $R_T$ | Radio interno del estanque | m |
+| $T$ | Temperatura del lecho | K |
+| $T_{\mathrm{air}}$ | Temperatura ambiente | K |
+| $T_{\mathrm{H_2}}$ | Temperatura de alimentación del hidrógeno | K |
+| $T_{\mathrm{wall}}$ | Temperatura media de la pared | K |
+| $U$ | Coeficiente de transferencia de calor externo | W/(m²·K) |
+| $V$ | Volumen interno del estanque | m³ |
+| $\dot m_{\mathrm{in}}$ | Caudal másico de hidrógeno de entrada | kg/s |
+| $\rho$ | Densidad del hidrógeno gaseoso | kg/m³ |
+| $\rho_s$ | Densidad del adsorbente | kg/m³ |
+| $\varepsilon_b$ | Porosidad del lecho | — |
+| $\Delta H_{\mathrm{ads}}$ | Calor isostérico de adsorción según la convención de la implementación | J/mol |
 
 ---
 

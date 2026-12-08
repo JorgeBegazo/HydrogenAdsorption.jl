@@ -73,6 +73,7 @@ Para evaluar la presión de operación, se comparó distintas presiones finales.
 | 4.26 | +0.59 | 0.06 | 0.56 |
 | 9.26 | +1.68 | 0.30 | 1.47 |
 | 15.00 | +3.33 | 0.84 | 2.74 |
+
 Se puede ver que a mayor presión aumenta la sobreestimación de masa, por lo que el modelo es sensible a este parámetro, a mayor presión también aumenta el error con respecto al gas ideal, ya que esta ecuación de estado no puede captar estas condiciones.
 
 ### Conclusión

@@ -9,3 +9,4 @@ Manifest.toml
 *.gif
 *.svg
 *.pdf
+!figs_informe/*.png

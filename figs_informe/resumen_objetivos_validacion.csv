@@ -1,9 +1,9 @@
 Magnitud,Valor
 "Z centro final, referencia",1.0555650858294539
-"Z centro final, PR",1.0324124758190825
-Desv. PR vs ref (%),-2.193385355501624
+"Z centro final, PR",1.0325233279279076
+Desv. PR vs ref (%),-2.1828836715871733
 Desv. ideal vs ref (%),-5.264013235696527
-Max |Z_centro - Z_pared| (PR),0.0002671539747469698
+Max |Z_centro - Z_pared| (PR),0.0002748490320374497
 P objetivo (MPa),9.26155343380443
 t* PR (s),1026.9340525280531
 Masa segun ideal (g),21.07966

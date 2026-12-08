@@ -103,12 +103,25 @@ src/peng_robinson.jl, finite_model_pr.jl, main_pr.jl, outputs_grid_, outputs_sen
 # Archivos modificados 
 src/HydrogenAdsorption.jl
 
-# Referenciass
+# Referencias
 1.  Haberl, V.; Henögl, E. M.; Klopčič, N.; Winkler, F.; Trattner, A. Simulationsmodell zur Adsorptionsspeicherung von Wasserstoff. Elektrotech. Inftech. 2026, 143, 422–434.
 2.   Ahluwalia, R. K.; Peng, J. K. Automotive Hydrogen Storage System Using Cryo-Adsorption on Activated Carbon. Int. J. Hydrogen Energy 2009, 34 (13), 5476–5487.
 3.   Wu, J. K.; Chen, S.; Yu, M.; Zhang, X. J.; Jiang, L. Techno-Economic Analysis on Low-Temperature and High-Pressure Cryo-Adsorption Hydrogen Storage. Fuel 2025, 381, 133532.
 4.   Figueiredo, R. L.; da Silva, J. M.; Arroyo Ortiz, C. E. Green Hydrogen: Decarbonization in Mining - Review. Cleaner Energy Syst. 2023, 5, 100075.
 5.   ENGIE Chile. En consorcio con Mining3, ENGIE construye prototipo de hidrógeno verde para vehículos mineros. ENGIE Chile, 23 de febrero de 2022. https://www.engie.cl/en-consorcio-con-mining3-engie-construye-prototipo-de-hidrogeno-verde-para-vehiculos-mineros/.
 
+##   Declaración de uso de inteligencia artificial
+
+**Herramienta:** Claude Opus 5.5
+
+### Uso en el código: 
+Para incoporar cambios, escribir código y función de PR, además de agregar el término de compresión. Además, de generar gráficos para el posterior análisis
+
+
+### Otros usos (prompts adjuntos)
+
+
+
+### Prompts
 
 

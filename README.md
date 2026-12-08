@@ -15,6 +15,14 @@ Debido a que los camiones CAEX requieren un reabastecimiento rápido (fast-filli
 **Brecha, modificación y resultados**
 El modelo original de Conradie asume gas ideal, lo que no se puede extrapolar a condiciones de operación, la ecuación de estado de Peng-Robinson puede captar de mejor forma el comportamiento en estas condiciones del hidrógeno. En este repositorio se implementa la ecuación de estado mencionada, además, se agrega el término de calor por compresión que faltaba en el código original. Los resultados más relevantes son que a la misma presión final, el gas ideal sobreestima la masa cargada en un  1.5%; a 15 MPa este sube a un 2.7%.
 
+# Archivos nuevos
+src/peng_robinson.jl, finite_model_pr.jl, main_pr.jl, outputs_grid_, outputs_sens_, figs_informe/
+
+# Archivos modificados 
+src/HydrogenAdsorption.jl
+
+
+
 [1] Haberl, V.; Henögl, E. M.; Klopčič, N.; Winkler, F.; Trattner, A. Simulationsmodell zur Adsorptionsspeicherung von Wasserstoff. Elektrotech. Inftech. 2026, 143, 422–434.
 [2] Ahluwalia, R. K.; Peng, J. K. Automotive Hydrogen Storage System Using Cryo-Adsorption on Activated Carbon. Int. J. Hydrogen Energy 2009, 34 (13), 5476–5487.
 [3] Wu, J. K.; Chen, S.; Yu, M.; Zhang, X. J.; Jiang, L. Techno-Economic Analysis on Low-Temperature and High-Pressure Cryo-Adsorption Hydrogen Storage. Fuel 2025, 381, 133532.

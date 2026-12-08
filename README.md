@@ -1,5 +1,8 @@
-# HydrogenAdsorption
+# HydrogenAdsorption (Peng-Robinson)
 
-This project is used to model the adsorption of hydrogen inside a cylindrical tank filled with activated carbon. In particular, it consists of a reduced-order model, that couples 1-D radial heat transfer, with mass conservation and the ideal gas equation. A DAE approach has been used to solve numerically the problem.
+2. Tecnología e impacto
 
-The program outputs temperature, pressure and mass profiles.
+El almacenamiento por adsorción consiste en incorporar moléculas de hidrógeno en la superficie del carbón activado, aprovechando su naturaleza altamente porosa y con gran superficie específica (en especial se Conradie trabajó con carbón activado AX-21). Sumado a lo anterior, se trabaja en temperatura criogénicas para aprovechar el aumento de densidad del fluido.
+
+
+

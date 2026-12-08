@@ -181,7 +181,39 @@ $$
 P=\rho\frac{R}{M_{\mathrm{H_2}}}T
 $$
 
-La opción Peng–Robinson se implementa en `peng_robinson.jl`, con todos los cálculos relevantes para esta operación. 
+La opción Peng–Robinson se implementa en `peng_robinson.jl`:
+
+#### Peng–Robinson
+
+$$
+P=\frac{RT}{v-b}-\frac{a\,\alpha(T)}{v^2+2bv-b^2},\qquad v=\frac{M_{\mathrm{H_2}}}{\rho}
+$$
+
+$$
+a=0.45724\,\frac{R^2T_c^2}{P_c},\qquad b=0.07780\,\frac{RT_c}{P_c}
+$$
+
+$$
+\alpha(T)=\left[1+\kappa\left(1-\sqrt{T/T_c}\right)\right]^2,\qquad
+\kappa=0.37464+1.54226\,\omega-0.26992\,\omega^2
+$$
+
+$$
+Z^3-(1-B)Z^2+\left(A-3B^2-2B\right)Z-\left(AB-B^2-B^3\right)=0,\qquad
+A=\frac{a\alpha P}{(RT)^2},\quad B=\frac{bP}{RT}
+$$
+
+| $T_c$ (K) | $P_c$ (MPa) | $\omega$ |
+|---:|---:|---:|
+| 33.145 | 1.2964 | −0.219 |
+
+$$
+\frac{dP}{dt}=\left(\frac{\partial P}{\partial\rho}\right)_T\frac{d\bar\rho}{dt}+\left(\frac{\partial P}{\partial T}\right)_\rho\frac{d\bar T}{dt}
+$$
+
+$$
+T_\beta=\frac{T}{\rho}\,\frac{(\partial P/\partial T)_\rho}{(\partial P/\partial\rho)_T}\qquad(T_\beta=1\ \text{para gas ideal})
+$$
 
 ### 4.5. Condiciones de borde y pared
 

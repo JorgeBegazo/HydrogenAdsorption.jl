@@ -1,6 +1,9 @@
 # HydrogenAdsorption (Peng-Robinson)
+En este repositorio se modela termodinámicamente la carga de hidrógeno en un tanque cilíndrico. 
 
-2. Tecnología e impacto
+![Error del gas ideal en función de la presión de carga](figs_informe/9_sensibilidad_presion.png)
+
+**Tecnología e impacto**
 
 El almacenamiento por adsorción consiste en incorporar moléculas de hidrógeno en la superficie y microporos del carbón activado, aprovechando su naturaleza altamente porosa y elevada superficie específica (trabajando en particular con carbón superactivado AX-21). Sumado a ello, se opera a temperaturas criogénicas (como 77 K) para aprovechar el incremento sustancial en la densidad del fluido [3].
 
@@ -8,6 +11,8 @@ Por un lado, el hidrógeno comprimido requiere presiones elevadas de alrededor d
 
 En la gran minería chilena, el consumo de diésel en camiones de extracción (CAEX) representa aproximadamente un 32% de los costos operativos y energéticos (OPEX) [4]. La sustitución de este combustible por hidrógeno verde constituye un avance clave en la estrategia nacional para alcanzar la neutralidad de carbono al año 2050 [4]. Debido a que los camiones CAEX requieren un reabastecimiento rápido (fast-filling) y alta autonomía operacional, el modelamiento de estos sistemas permite obtener información valiosa para optimizar su diseño, mejorar la toma de decisiones y reducir costos de implementación.
 
+**Brecha, modificación y resultados**
+El modelo original de Conradie asume gas ideal, lo que no se puede extrapolar a condiciones extremas criogénicas, la ecuación de estado de Peng-Robinson puede captar de mejor forma el comportamiento en estas condiciones del hidrógeno. En este repositorio se implementa la ecuación de estado mencionada, además, se agrega el término de calor por compresión que faltaba en el código original. Los resultados más relevantes son que a la misma presión final, el gas ideal sobreestima la masa cargada en un  1.5%; a 15 MPa este sube a un 2.7%, sin embargo, PR solo sirve como una cota inferior, ya que sobreestima valores de Z.
 
 [1] Haberl, V.; Henögl, E. M.; Klopčič, N.; Winkler, F.; Trattner, A. Simulationsmodell zur Adsorptionsspeicherung von Wasserstoff. Elektrotech. Inftech. 2026, 143, 422–434.
 [2] Ahluwalia, R. K.; Peng, J. K. Automotive Hydrogen Storage System Using Cryo-Adsorption on Activated Carbon. Int. J. Hydrogen Energy 2009, 34 (13), 5476–5487.

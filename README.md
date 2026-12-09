@@ -124,6 +124,7 @@ julia --project=. finite_model_pr.jl
 3.   Wu, J. K.; Chen, S.; Yu, M.; Zhang, X. J.; Jiang, L. Techno-Economic Analysis on Low-Temperature and High-Pressure Cryo-Adsorption Hydrogen Storage. Fuel 2025, 381, 133532.
 4.   Figueiredo, R. L.; da Silva, J. M.; Arroyo Ortiz, C. E. Green Hydrogen: Decarbonization in Mining - Review. Cleaner Energy Syst. 2023, 5, 100075.
 5.   ENGIE Chile. En consorcio con Mining3, ENGIE construye prototipo de hidrógeno verde para vehículos mineros. ENGIE Chile, 23 de febrero de 2022. https://www.engie.cl/en-consorcio-con-mining3-engie-construye-prototipo-de-hidrogeno-verde-para-vehiculos-mineros/.
+6.   Conradie, K. HydrogenAdsorption.jl; GitHub, 2026. https://github.com/Kieraan/HydrogenAdsorption.jl
 
 #   Declaración de uso de inteligencia artificial
 
@@ -146,7 +147,7 @@ Para incoporar cambios, escribir código, corregir el término $c_p$ para que se
 - Revisión de la tabla de la sección 3 de README.
 - Citar una referencia en ACS.
 
-Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente la redacción, solo se usó para orden de estructura, para que las tablas se lean correctamente y que tenga sentido la estructura. Los resultados se verificaron un con un visión crítica de la estructura, que tuviera sentido y posteriormente se escribió el resto. En cuanto a las ecuaciones de Peng-Robinson estás son faciles de verificar con el código y literatura debido a la experiencia que poseo en termodinámica, por lo que fue una herramienta útil.Las citas también se pudieron comprobar conociendo la estructura correcta de ACS y rectificando los posibles errores de escritura.
+Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente la redacción, solo se usó para orden de estructura, para que las tablas se lean correctamente y que tenga sentido la estructura. Los resultados se verificaron un con un visión crítica de la estructura, que tuviera sentido y posteriormente se escribió el resto. En cuanto a las ecuaciones de Peng-Robinson estás son faciles de verificar con el código y literatura debido a la experiencia que poseo en termodinámica, por lo que fue una herramienta útil. Las citas también se pudieron comprobar conociendo la estructura correcta de ACS y rectificando los posibles errores de escritura.
   
 
 ### Prompts:

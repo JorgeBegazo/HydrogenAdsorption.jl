@@ -19,7 +19,7 @@ El modelo original de Conradie asume gas ideal, lo que no se puede extrapolar a 
 
 Se realizón un análisis de grilla para tres casos, grilla fina, normal y grueso, con 143, 72 y 36 nodos respectivamente, además se corrió para los casos de gas ideal y PR, para cada caso se evualuó la presión final en MPa.
 
-| Número de nodos | \(P_{\mathrm{final}}\) ideal (MPa) | \(P_{\mathrm{final}}\) PR (MPa) | Diferencia relativa PR vs. ideal (%) | Error de conservación (%) |
+| Número de nodos | $P_{\mathrm{final}}$ ideal (MPa) | $P_{\mathrm{final}}$ PR (MPa) | Diferencia relativa PR vs. ideal (%) | Error de conservación (%) |
 |---:|---:|---:|---:|---:|
 | 36 | 9.3400 | 9.4990 | +1.709 | 1.04 |
 | 72 | 9.2616 | 9.4169 | +1.677 | 0.23 |
@@ -36,11 +36,11 @@ Las figuras obtenidas permiten comparar el performance entre el gas idela y PR.
 | Masa en fase gaseosa (g) | 9.226 | 9.078 | −0.149 g (−1.6 %) |
 | Masa adsorbida (g) | 11.950 | 12.099 | +0.149 g (+1.2 %) |
 
-La principal diferencia se da en la presión final con un 1.68%. Este comportamiento se explica con la diferencia entre ambos Z, ya que en el caso de Peng-Robinson aumenta a valores mayores a 1 (gráfico 3), por lo que aumentan las fuerzas repulsivas, debido a las altas presiones, esto no puede ser captado por el gas ideal, lo que provoca errores en el cálculo de la presión. También hay diferencias entra e hidrógeno en fase adsorbida y gaseosa, en el caso ideal hay un 1.2% menos de hidrógeno adsorbido, esto tiene sentido, ya que a mayor presión, las isotermas de adsorción suelen verse favorecidas.
+La principal diferencia se da en la presión final con un 1.68%. Este comportamiento se explica con la diferencia entre ambos Z, ya que en el caso de Peng-Robinson aumenta a valores mayores a 1 (gráfico 3), por lo que aumentan las fuerzas repulsivas, debido a las altas presiones, esto no puede ser captado por el gas ideal, lo que provoca errores en el cálculo de la presión. También hay diferencias entre el hidrógeno en fase adsorbida y gaseosa, en el caso ideal hay un 1.2% menos de hidrógeno adsorbido, esto tiene sentido, ya que a mayor presión, las isotermas de adsorción suelen verse favorecidas.
 
 Al final de la carga, en el centro del estanque, se obtienen estos valores:
 
-| Modelo | Factor de compresibilidad \(Z\) | Diferencia relativa respecto de la referencia (%) |
+| Modelo | Factor de compresibilidad (Z) | Diferencia relativa respecto de la referencia (%) |
 |---|---:|---:|
 | Referencia | 1.0556 | 0.00 |
 | Peng–Robinson | 1.0324 | −2.2 |
@@ -49,8 +49,7 @@ Al final de la carga, en el centro del estanque, se obtienen estos valores:
 El modelo de PR mejora el modelamiento en el factor de compresibilidad, reduciendo la diferencia de Z desde un 5.3% a 2.2% con respecto a literatura (CoolProp). No obstante el error obtenido no es menor y sigue subestimando este parámetro en el centro del estanque, que es crítico en la modelación del tanque.
 
 
-
-También se busco cuantificar el error que introduce la hipótesis de gas ideal en la estimación de la masa necesaria para alcanzar una presión final determinada. Este análisis constituye el resultado principal del estudio, ya que la masa almacenada es una de las métricas de interés para evaluar el desempeño de un sistema de almacenamiento de hidrógeno.
+También se busco cuantificar el error que introduce la hipótesis de gas ideal en la estimación de la masa necesaria para alcanzar una presión final determinada. Este análisis es el resultado principal del estudio, ya que la masa almacenada es una de las métricas de interés para evaluar el desempeño de un sistema de almacenamiento de hidrógeno.
 
 Para alcanzar una presión final de 9.2616 MPa, que es el caso base, Peng–Robinson requiere 1026.9 s de carga y con una masa total de 20.78 g, frente a los 21.08 g del modelo ideal.
 
@@ -63,7 +62,7 @@ Para alcanzar una presión final de 9.2616 MPa, que es el caso base, Peng–Robi
 | Diferencia de masa (g) | 0.30 |
 | Sobreestimación relativa del modelo ideal (%) | 1.47 |
 
-Por lo que gas ideal sobreestima el tiempo de carga, además, sobreestima la mmasa final, que tiene sentido con el flujo constante inyectado de masa
+Por lo que gas ideal sobreestima el tiempo de carga, además, sobreestima la mmasa final, que tiene sentido con el flujo constante inyectado de masa.
 
 
 Para evaluar la presión de operación, se comparó distintas presiones finales. Los resultados se presentan en la figura 9.
@@ -107,9 +106,9 @@ src/HydrogenAdsorption.jl
 
 julia version 1.11.6. Descargar el zip o clonar el repositorio
 
-Usar archivos configuración del entorno, Project.toml y Manifest.toml que pertenecen al main de este repositorio
+Usar archivos configuración del entorno, Project.toml y Manifest.toml que pertenecen al main de este repositorio.
 
-Para el caso del análisis de sensibilidad de grilla se utilizó K$_{DR}$ = {1,2,3} para PR y Gas Ideal. Paara la sensibilidad de presión se utilizaron multplicadores de 0.5, 1.0 y 1.5 de la presión base, con PR y GI también
+Para el caso del análisis de sensibilidad de grilla se utilizó K$_{DR}$ = {1,2,3} para PR y Gas Ideal. Paara la sensibilidad de presión se utilizaron multplicadores de 0.5, 1.0 y 1.5 de la masa inyectada, con PR y GI también
 
 # Referencias
 1.  Haberl, V.; Henögl, E. M.; Klopčič, N.; Winkler, F.; Trattner, A. Simulationsmodell zur Adsorptionsspeicherung von Wasserstoff. Elektrotech. Inftech. 2026, 143, 422–434.
@@ -118,7 +117,7 @@ Para el caso del análisis de sensibilidad de grilla se utilizó K$_{DR}$ = {1,2
 4.   Figueiredo, R. L.; da Silva, J. M.; Arroyo Ortiz, C. E. Green Hydrogen: Decarbonization in Mining - Review. Cleaner Energy Syst. 2023, 5, 100075.
 5.   ENGIE Chile. En consorcio con Mining3, ENGIE construye prototipo de hidrógeno verde para vehículos mineros. ENGIE Chile, 23 de febrero de 2022. https://www.engie.cl/en-consorcio-con-mining3-engie-construye-prototipo-de-hidrogeno-verde-para-vehiculos-mineros/.
 
-##   Declaración de uso de inteligencia artificial
+#   Declaración de uso de inteligencia artificial
 
 **Herramienta:** Claude Opus 5.5
 
@@ -139,7 +138,7 @@ Para incoporar cambios, escribir código, corregir el término $c_p$ para que se
 - Transcripción a Markdown de las ecuaciones de Peng–Robinson.
 - Revisión de la tabla de la sección 3 de README.
 
-Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente la redacción, solo se usó para orden de estructura (que está permitido), para que las tablas se lean correctamente y que tenga sentido la estructura. Los resultados se verificaron un con un visión crítica de la estructura, que tuviera sentido y posteriormente se escribió el resto. En cuanto a las ecuaciones de Peng-Robinson estás son faciles de verificar con el código y literatura debido a la experiencia que poseo en termodinámica, por lo que fue una herramienta útil.Las citas también se pudieron comprobar conociendo la estructura correcta de ACS y rectificando los posibles errores de escritura.
+Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente la redacción, solo se usó para orden de estructura, para que las tablas se lean correctamente y que tenga sentido la estructura. Los resultados se verificaron un con un visión crítica de la estructura, que tuviera sentido y posteriormente se escribió el resto. En cuanto a las ecuaciones de Peng-Robinson estás son faciles de verificar con el código y literatura debido a la experiencia que poseo en termodinámica, por lo que fue una herramienta útil.Las citas también se pudieron comprobar conociendo la estructura correcta de ACS y rectificando los posibles errores de escritura.
   
 
 ### Prompts:

@@ -1,5 +1,5 @@
 # HydrogenAdsorption (Peng-Robinson)
-En este repositorio se modela termodinámicamente la carga de hidrógeno en un tanque cilíndrico. 
+En este repositorio se modela termodinámicamente la carga de hidrógeno en un tanque cilíndrico, esta es una modificación del repositorio main de Conradie (2026). 
 
 ![Error del gas ideal en función de la presión de carga](figs_informe/9_sensibilidad_presion.png)
 
@@ -114,24 +114,34 @@ src/HydrogenAdsorption.jl
 
 **Herramienta:** Claude Opus 5.5
 
+- Usé IA en este proyecto. 
+- Usé IA para escribir, depurar o modificar el código. 
+- Usé IA para documentar el código (comentarios, docstrings, instrucciones de ejecución). 
+- No usé IA para elaborar el esquema físico (modelo.md). 
+- Usé IA para mejorar la estructura o la redacción del texto (uso desaconsejado; detalle abajo).
+
 ### Uso en el código: 
-Para incoporar cambios, escribir código y función de PR, además de agregar el término de compresión. Además, de generar gráficos para el posterior análisis
-
-Explicaciones conceptuales
-
-Lectura y análisis del artículo de Conradie, Blanco y Huerta: estructura del modelo, ecuaciones y supuestos.
-Física del modelo: forma entálpica del balance de energía y uso de cₚ, término de compresión y factor Tβ, promedio cilíndrico (cyl_avg), condiciones de borde y modelo de pared.
-Comportamiento de Peng–Robinson para H₂ y sus limitaciones a 77 K.
-Interpretación de resultados: Z, error en masa, convergencia de grilla, validación y sensibilidad.
-
-Apoyo en la escritura y el formato
-
-Estructura sugerida para modelo.md.
-Transcripción a Markdown de las ecuaciones de Peng–Robinson.
-Revisión de la tabla de la sección 3 de README.
+Para incoporar cambios, escribir código y función de PR, además de agregar el término de compresión que faltaba por incorporar T$\beta$. Además, de generar gráficos para el posterior análisis y se agregó a main_pr.jl. También se utilizó para depurar y utilizar correctamente github y poder incorporar las ramas y correr los archivos de forma correcta.
 
 
+### Uso en la escritura y el formato
 
+- Estructura sugerida para modelo.md.
+- Transcripción a Markdown de las ecuaciones de Peng–Robinson.
+- Revisión de la tabla de la sección 3 de README.
 
+Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente la redacción, solo se usó para orden de estructura (que está permitido), para que las tablas se lean correctamente y que tenga sentido la estructura. Los resultados se verificaron un con un visión crítica de la estructura, que tuviera sentido y posteriormente se escribió el resto. En cuanto a las ecuaciones de Peng-Robinson estás son faciles de verificar con el código y literatura debido a la experiencia que poseo en termodinámica, por lo que fue una herramienta útil.
+  
 
+### Prompts:
+
+- Dame un esquema para escribri modelo.md
+- Dame un pequeño apartado para anotar las ecuaciones de PR.
+- Puedes arreglar mi tabla para que sea formato Markdown y se lea. 
+- Dame la lista de prompts que te hice para pedir ayuda del README y Modelo.
+
+### Reflexión:
+En general la IA, en especial Claude, sirve mucho para poder generar código en temas que son de conocimiento general, escribe el código y hace buenas anotaciones. También, para soporte en sistemas como git y para depurar código es útil, ya que va directamente a resolver el problema que le planteas. Sin embargo, es importante considerar que por más que siempre se reciba una respuesta, no quiere decir que sea la solución del problema inicial, ahí es cuando entra el criterio del usuario, las respuestas que llegan deben ser verificadas y deben considerar los supuestos y condiciones impuestas. Una limitación clara es que la IA, aún, no puede analizar correctamente el sistema físico, ni el contexto del código base, por lo que tuve que analizar las respuestas y modificar para que sea congruente con el código de Conradie. Otro aspecto importante a considerar es que la IA, suele ser muy general a la hora crear código y crea extensos códigos, una de mis tareas fue reducirlas para quedarme solo con lo esencial y que sea más conciso y fácil de entender. 
+
+Autor y firma: Jorge Begazo
 

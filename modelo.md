@@ -5,7 +5,7 @@
 Este proyecto implementa un modelo transiente 1-D de forma radial para simular la carga de un estanque cilíndrico de hidrógeno en un lecho de carbón activado. El sistema replica el de Conradie, Blanco y Huerta [1], este desarrolla un ciclo de carga, almacenamiento y descarga para el lecho mencionado. Se implementa en Julia con el paquete HydrogenAdsorption.jl y se resuelve como un sistema de ecuaciones diferenciales algebraicas (DAE).
 
 
-![Figura del sistema físico (elaboración propia)](figs_informe/Diagrama_H2.drawio (1).png)
+![Figura del sistema físico (elaboración propia)](Esquema_sistema_fisico.png)
 
 ### 1.1. Geometría
 

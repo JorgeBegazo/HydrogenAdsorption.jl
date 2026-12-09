@@ -79,7 +79,7 @@ Se utilizan los parámetros definidos por Conradie en su código [1].
 | Conductividad térmica del hidrógeno | $k_g$ | 0.206 | W/(m K) |
 | Caudal másico de entrada | $\dot{m}_{\mathrm{in}}$ | $2.023\times10^{-5}$ | kg/s |
 | Temperatura de alimentación | $T_{\mathrm{H_2}}$ | 297.6 | K |
-| Temperatura ambiente | $T_{\mathrm{air}}$ | No especificado | K |
+| Temperatura ambiente | $T_{\mathrm{air}}$ | 282.5 | K |
 
 La conductividad térmica efectiva del lecho se calcula mediante:
 

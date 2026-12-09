@@ -107,8 +107,7 @@ La acumulación de hidrógeno en fase gaseosa considera la corriente de entrada 
 
 $$
 \frac{d\bar{\rho}}{dt}
-= \frac{\dot{m}_{\mathrm{in}}}{V\varepsilon_b}
-- \frac{\rho_s(1-\varepsilon_b)M_{\mathrm{H_2}}}{\varepsilon_b}
+= \frac{\dot{m}_{\mathrm{in}}}{V\varepsilon_b} - \frac{\rho_s(1-\varepsilon_b)M_{\mathrm{H_2}}}{\varepsilon_b}
 \frac{d\bar{n}_a}{dt}
 $$
 

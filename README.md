@@ -108,7 +108,15 @@ julia version 1.11.6. Descargar el zip o clonar el repositorio
 
 Usar archivos configuración del entorno, Project.toml y Manifest.toml que pertenecen al main de este repositorio.
 
-Para el caso del análisis de sensibilidad de grilla se utilizó K$_{DR}$ = {1,2,3} para PR y Gas Ideal. Paara la sensibilidad de presión se utilizaron multplicadores de 0.5, 1.0 y 1.5 de la masa inyectada, con PR y GI también
+Para el caso del análisis de sensibilidad de grilla se utilizó K$_{DR}$ = {1,2,3} para PR y Gas Ideal. Paara la sensibilidad de presión se utilizaron multplicadores de 0.5, 1.0 y 1.5 de la masa inyectada, con PR y GI también.
+
+Para correr los archivos usa:
+
+```
+julia --project=. main_pr.jl
+julia --project=. finite_model_pr.jl
+```
+
 
 # Referencias
 1.  Haberl, V.; Henögl, E. M.; Klopčič, N.; Winkler, F.; Trattner, A. Simulationsmodell zur Adsorptionsspeicherung von Wasserstoff. Elektrotech. Inftech. 2026, 143, 422–434.
@@ -126,7 +134,6 @@ Para el caso del análisis de sensibilidad de grilla se utilizó K$_{DR}$ = {1,2
 - Usé IA para documentar el código (comentarios, docstrings, instrucciones de ejecución). 
 - No usé IA para elaborar el esquema físico (modelo.md). 
 - Usé IA para mejorar la estructura o la redacción del texto (uso desaconsejado; detalle abajo).
-- Citar una referencia en ACS.
 
 ### Uso en el código: 
 Para incoporar cambios, escribir código, corregir el término $c_p$ para que sea congruente con la fase gas, corregir el promedio cilíndrico de la densidad ponderandolo por el volumen    y función de PR, además de agregar el término de compresión que faltaba por incorporar T$\beta$. Además, de generar gráficos para el posterior análisis y se agregó a main_pr.jl. También se utilizó para depurar y utilizar correctamente github y poder incorporar las ramas y correr los archivos de forma correcta.
@@ -137,6 +144,7 @@ Para incoporar cambios, escribir código, corregir el término $c_p$ para que se
 - Estructura sugerida para modelo.md.
 - Transcripción a Markdown de las ecuaciones de Peng–Robinson.
 - Revisión de la tabla de la sección 3 de README.
+- Citar una referencia en ACS.
 
 Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente la redacción, solo se usó para orden de estructura, para que las tablas se lean correctamente y que tenga sentido la estructura. Los resultados se verificaron un con un visión crítica de la estructura, que tuviera sentido y posteriormente se escribió el resto. En cuanto a las ecuaciones de Peng-Robinson estás son faciles de verificar con el código y literatura debido a la experiencia que poseo en termodinámica, por lo que fue una herramienta útil.Las citas también se pudieron comprobar conociendo la estructura correcta de ACS y rectificando los posibles errores de escritura.
   

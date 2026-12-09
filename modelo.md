@@ -33,8 +33,7 @@ El hidrógeno se encuentra presente en dos fases:
 La masa total almacenada corresponde a la suma de ambas contribuciones:
 
 $$
-m_{\mathrm{H_2,total}}
-=
+m_{\mathrm{H_2,total}} =
 m_{\mathrm{H_2,gas}}
 +
 m_{\mathrm{H_2,ads}}

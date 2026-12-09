@@ -27,7 +27,7 @@ $$
 
 El hidrógeno se encuentra presente en dos fases:
 
-- **Fase gaseosa:** hidrógeno presente en los espacios vacíos del lecho.
+- **Fase gaseosa:** hidrógeno presente en los espacios de gas del lecho.
 - **Fase adsorbida:** hidrógeno retenido en el carbón activado.
 
 La masa total almacenada corresponde a la suma de ambas contribuciones:
@@ -51,7 +51,7 @@ $$
 
 ## 3. Parámetros
 
-Se utilizan los parámetros definidos por Conradie et al. en su código [1].
+Se utilizan los parámetros definidos por Conradie en su código [1].
 
 ### 3.1. Variables del modelo
 
@@ -110,18 +110,15 @@ La acumulación de hidrógeno en fase gaseosa considera la corriente de entrada 
 
 $$
 \frac{d\bar{\rho}}{dt}
-=
-\frac{\dot{m}_{\mathrm{in}}}{V\varepsilon_b}
--
-\frac{\rho_s(1-\varepsilon_b)M_{\mathrm{H_2}}}{\varepsilon_b}
+= \frac{\dot{m}_{\mathrm{in}}}{V\varepsilon_b}
+- \frac{\rho_s(1-\varepsilon_b)M_{\mathrm{H_2}}}{\varepsilon_b}
 \frac{d\bar{n}_a}{dt}
 $$
 
 La tasa media de adsorción se obtiene integrando radialmente:
 
 $$
-\frac{d\bar{n}_a}{dt}
-=
+\frac{d\bar{n}_a}{dt} =
 \frac{2}{R_T^2}
 \int_0^{R_T}
 \frac{\partial n_a}{\partial t}\,r\,dr
@@ -137,15 +134,13 @@ La masa de hidrógeno almacenada en fase adsorbida es:
 
 $$
 m_{\mathrm{ads}}
-=
-\bar{n}_a\rho_s(1-\varepsilon_b)VM_{\mathrm{H_2}}
+= \bar{n}_a\rho_s(1-\varepsilon_b)VM_{\mathrm{H_2}}
 $$
 
 Por lo tanto, la masa total almacenada es:
 
 $$
-m_{\mathrm{total}}
-=
+m_{\mathrm{total}} =
 m_{\mathrm{gas}}+m_{\mathrm{ads}}
 $$
 
@@ -154,8 +149,7 @@ $$
 El balance de energía para cada nodo radial se expresa como:
 
 $$
-\frac{dT_i}{dt}
-=
+\frac{dT_i}{dt} =
 \frac{
 Q_{\mathrm{cond},i}
 +
@@ -172,8 +166,7 @@ $$
 La capacidad calorífica efectiva volumétrica se define como:
 
 $$
-C_{\mathrm{eff},i}
-=
+C_{\mathrm{eff},i} =
 \frac{m_sc_s}{V}
 +
 \rho_i\varepsilon_b c_p
@@ -190,8 +183,7 @@ $$
 El término asociado al calor de adsorción es:
 
 $$
-Q_{\mathrm{ads},i}
-=
+Q_{\mathrm{ads},i} =
 \frac{m_s}{V}
 \Delta H_{\mathrm{ads},i}
 \frac{dn_{a,i}}{dt}
@@ -200,8 +192,7 @@ $$
 El término asociado a la alimentación de hidrógeno es:
 
 $$
-Q_{\mathrm{in},i}
-=
+Q_{\mathrm{in},i} =
 \frac{\dot{m}_{\mathrm{in}}}{V}
 c_p(T_{\mathrm{H_2}}-T_i)
 $$
@@ -209,8 +200,7 @@ $$
 El término de compresión se expresa como:
 
 $$
-Q_{\mathrm{comp}}
-=
+Q_{\mathrm{comp}} =
 \varepsilon_b T_\beta\frac{dP}{dt}
 $$
 
@@ -231,9 +221,7 @@ $$
 La ecuación de Peng–Robinson se implementa en el archivo `peng_robinson.jl`:
 
 $$
-P=
-\frac{RT}{v-b}
--
+P = \frac{RT}{v-b} -
 \frac{a\alpha(T)}{v^2+2bv-b^2}
 $$
 
@@ -265,8 +253,7 @@ $$
 donde:
 
 $$
-\kappa
-=
+\kappa =
 0.37464+1.54226\omega-0.26992\omega^2
 $$
 
@@ -294,8 +281,7 @@ $$
 La variación temporal de la presión se obtiene mediante la regla de la cadena:
 
 $$
-\frac{dP}{dt}
-=
+\frac{dP}{dt} =
 \left(\frac{\partial P}{\partial\rho}\right)_T
 \frac{d\bar{\rho}}{dt}
 +
@@ -305,9 +291,7 @@ $$
 
 El parámetro $T_\beta$ se define como:
 
-$$
-T_\beta
-=
+$$ T_\beta =
 \frac{T}{\rho}
 \frac{
 \left(\frac{\partial P}{\partial T}\right)_\rho

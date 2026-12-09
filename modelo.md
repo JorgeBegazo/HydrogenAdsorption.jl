@@ -34,8 +34,7 @@ La masa total almacenada corresponde a la suma de ambas contribuciones:
 
 $$
 m_{\mathrm{H_2,total}} =
-m_{\mathrm{H_2,gas}}
-+
+m_{\mathrm{H_2,gas}} +
 m_{\mathrm{H_2,ads}}
 $$
 
@@ -59,8 +58,8 @@ Se utilizan los parámetros definidos por Conradie en su código [1].
 |---|---|---|---|
 | Temperatura del lecho | $T_i$ | K | Temperatura en el nodo radial $i$ |
 | Cantidad adsorbida | $n_{a,i}$ | mol/kg | Cantidad adsorbida por unidad de masa de adsorbente en el nodo $i$ |
-| Densidad gaseosa | $\rho_i$ | kg/m³ | Densidad del hidrógeno en el nodo $i$ |
-| Densidad gaseosa media | $\bar{\rho}$ | kg/m³ | Variable global que representa la densidad media del gas |
+| Densidad gaseosa | $\rho_i$ | kg/$m^3$ | Densidad del hidrógeno en el nodo $i$ |
+| Densidad gaseosa media | $\bar{\rho}$ | kg/$m^3$ | Variable global que representa la densidad media del gas |
 | Presión | $P$ | Pa | Presión global del estanque |
 | Temperatura de pared | $T_{\mathrm{wall}}$ | K | Temperatura media de la pared |
 
@@ -68,25 +67,23 @@ Se utilizan los parámetros definidos por Conradie en su código [1].
 
 | Parámetro | Símbolo | Valor | Unidad |
 |---|---|---:|---|
-| Densidad del adsorbente | $\rho_s$ | 517.6 | kg/m³ |
-| Capacidad calorífica del adsorbente | $c_s$ | 825 | J/(kg·K) |
+| Densidad del adsorbente | $\rho_s$ | 517.6 | kg/$m^3$ |
+| Capacidad calorífica del adsorbente | $c_s$ | 825 | J/(kg K) |
 | Masa de adsorbente | $m_s$ | 0.671 | kg |
-| Conductividad térmica del adsorbente | $k_s$ | 0.646 | W/(m·K) |
+| Conductividad térmica del adsorbente | $k_s$ | 0.646 | W/(m K) |
 | Porosidad del lecho | $\varepsilon_b$ | 0.49 | — |
 | Capacidad calorífica del hidrógeno a presión constante | $c_p$ | 14700 | J/(kg·K) |
 | Capacidad calorífica del hidrógeno a volumen constante | $c_v$ | 10134 | J/(kg·K) |
 | Masa molar del hidrógeno | $M_{\mathrm{H_2}}$ | $2.0159\times10^{-3}$ | kg/mol |
-| Constante universal de los gases | $R$ | 8.314 | J/(mol·K) |
-| Conductividad térmica del hidrógeno | $k_g$ | 0.206 | W/(m·K) |
+| Constante universal de los gases | $R$ | 8.314 | J/(mol K) |
+| Conductividad térmica del hidrógeno | $k_g$ | 0.206 | W/(m K) |
 | Caudal másico de entrada | $\dot{m}_{\mathrm{in}}$ | $2.023\times10^{-5}$ | kg/s |
 | Temperatura de alimentación | $T_{\mathrm{H_2}}$ | 297.6 | K |
 | Temperatura ambiente | $T_{\mathrm{air}}$ | No especificado | K |
 
 La conductividad térmica efectiva del lecho se calcula mediante:
 
-$$
-k_{\mathrm{eff}}
-=
+$$ k_{\mathrm{eff}} =
 k_s(1-\varepsilon_b)+k_g\varepsilon_b
 $$
 
@@ -101,7 +98,7 @@ El equilibrio de adsorción se modela mediante una isoterma modificada de Dubini
 | Capacidad límite de adsorción | $n_0$ | 71.6 | mol/kg |
 | Presión característica | $p_0$ | 1470 | MPa |
 | Parámetro energético | $\alpha$ | 3080 | J/mol |
-| Parámetro térmico | $\beta$ | 18.9 | J/(mol·K) |
+| Parámetro térmico | $\beta$ | 18.9 | J/(mol K) |
 | Exponente de la isoterma | $m$ | 2 | — |
 
 ### 4.2. Balance global de masa
@@ -134,7 +131,7 @@ La masa de hidrógeno almacenada en fase adsorbida es:
 
 $$
 m_{\mathrm{ads}}
-= \bar{n}_a\rho_s(1-\varepsilon_b)VM_{\mathrm{H_2}}
+= \bar{n}_a\rho_s(1-\epsilon_b)VM_{\mathrm{H_2}}
 $$
 
 Por lo tanto, la masa total almacenada es:
@@ -384,60 +381,6 @@ Una vez resuelto el sistema, se obtienen las siguientes variables:
 - Densidad media global del gas.
 - Presión del estanque.
 - Temperatura de la pared.
-
-## 7. Resumen de parámetros y variables
-
-| Símbolo | Descripción | Unidad |
-|---|---|---|
-| $A_i$ | Área lateral interna del estanque | m² |
-| $A_o$ | Área lateral externa del estanque | m² |
-| $a$ | Parámetro de atracción de Peng–Robinson | Según la convención de la ecuación de estado |
-| $b$ | Covolumen de Peng–Robinson | Según la convención de la ecuación de estado |
-| $c_p$ | Capacidad calorífica del hidrógeno a presión constante | J/(kg·K) |
-| $c_v$ | Capacidad calorífica del hidrógeno a volumen constante | J/(kg·K) |
-| $c_s$ | Capacidad calorífica del adsorbente | J/(kg·K) |
-| $c_{\mathrm{wall}}$ | Capacidad calorífica de la pared | J/(kg·K) |
-| $e$ | Espesor de la pared | m |
-| $k_{\mathrm{eff}}$ | Conductividad térmica efectiva del lecho | W/(m·K) |
-| $k_g$ | Conductividad térmica del hidrógeno | W/(m·K) |
-| $k_s$ | Conductividad térmica del adsorbente | W/(m·K) |
-| $k_{\mathrm{wall}}$ | Conductividad térmica de la pared | W/(m·K) |
-| $L$ | Longitud del estanque | m |
-| $m_s$ | Masa de adsorbente | kg |
-| $m_{\mathrm{gas}}$ | Masa de hidrógeno gaseoso | kg |
-| $m_{\mathrm{ads}}$ | Masa de hidrógeno adsorbido | kg |
-| $m_{\mathrm{total}}$ | Masa total de hidrógeno almacenado | kg |
-| $m_{\mathrm{wall}}$ | Masa de la pared | kg |
-| $M_{\mathrm{H_2}}$ | Masa molar del hidrógeno | kg/mol |
-| $n_a$ | Cantidad adsorbida por unidad de masa de adsorbente | mol/kg |
-| $n_r$ | Número de nodos radiales | — |
-| $P$ | Presión del estanque | Pa |
-| $Q$ | Término de transferencia de calor, según la definición del modelo | W o W/m³ |
-| $R$ | Constante universal de los gases | J/(mol·K) |
-| $R_T$ | Radio interno del estanque | m |
-| $T$ | Temperatura del lecho | K |
-| $T_{\mathrm{air}}$ | Temperatura ambiente | K |
-| $T_{\mathrm{H_2}}$ | Temperatura de alimentación del hidrógeno | K |
-| $T_{\mathrm{wall}}$ | Temperatura media de la pared | K |
-| $T_c$ | Temperatura crítica del hidrógeno | K |
-| $T_\beta$ | Parámetro asociado a la compresión del gas | Según su definición |
-| $U$ | Coeficiente de transferencia de calor externo | W/(m³·K), según la definición original |
-| $V$ | Volumen interno del estanque | m³ |
-| $\dot{m}_{\mathrm{in}}$ | Caudal másico de hidrógeno de entrada | kg/s |
-| $\rho$ | Densidad del hidrógeno gaseoso | kg/m³ |
-| $\bar{\rho}$ | Densidad media global del gas | kg/m³ |
-| $\rho_s$ | Densidad del adsorbente | kg/m³ |
-| $\varepsilon_b$ | Porosidad del lecho | — |
-| $\Delta H_{\mathrm{ads}}$ | Calor isostérico de adsorción, según la convención de la implementación | J/mol |
-| $\omega$ | Factor acéntrico del hidrógeno | — |
-| $\alpha(T)$ | Función de temperatura de Peng–Robinson | — |
-| $Z$ | Factor de compresibilidad | — |
-| $\kappa$ | Parámetro de Peng–Robinson dependiente del factor acéntrico | — |
-| $p_0$ | Presión característica de la isoterma MDA | MPa |
-| $n_0$ | Capacidad límite de adsorción | mol/kg |
-| $\alpha$ | Parámetro energético de la isoterma MDA | J/mol |
-| $\beta$ | Parámetro térmico de la isoterma MDA | J/(mol·K) |
-| $m$ | Exponente de la isoterma MDA | — |
 
 
 ## Referencias

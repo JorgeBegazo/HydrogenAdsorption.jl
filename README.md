@@ -103,6 +103,14 @@ src/peng_robinson.jl, finite_model_pr.jl, main_pr.jl, outputs_grid_, outputs_sen
 # Archivos modificados 
 src/HydrogenAdsorption.jl
 
+# Reproducibilidad
+
+julia version 1.11.6. Descargar el zip o clonar el repositorio
+
+Usar archivos configuración del entorno, Project.toml y Manifest.toml que pertenecen al main de este repositorio
+
+Para el caso del análisis de sensibilidad de grilla se utilizó K$_{DR}$ = {1,2,3} para PR y Gas Ideal. Paara la sensibilidad de presión se utilizaron multplicadores de 0.5, 1.0 y 1.5 de la presión base, con PR y GI también
+
 # Referencias
 1.  Haberl, V.; Henögl, E. M.; Klopčič, N.; Winkler, F.; Trattner, A. Simulationsmodell zur Adsorptionsspeicherung von Wasserstoff. Elektrotech. Inftech. 2026, 143, 422–434.
 2.   Ahluwalia, R. K.; Peng, J. K. Automotive Hydrogen Storage System Using Cryo-Adsorption on Activated Carbon. Int. J. Hydrogen Energy 2009, 34 (13), 5476–5487.
@@ -119,9 +127,10 @@ src/HydrogenAdsorption.jl
 - Usé IA para documentar el código (comentarios, docstrings, instrucciones de ejecución). 
 - No usé IA para elaborar el esquema físico (modelo.md). 
 - Usé IA para mejorar la estructura o la redacción del texto (uso desaconsejado; detalle abajo).
+- Citar una referencia en ACS.
 
 ### Uso en el código: 
-Para incoporar cambios, escribir código y función de PR, además de agregar el término de compresión que faltaba por incorporar T$\beta$. Además, de generar gráficos para el posterior análisis y se agregó a main_pr.jl. También se utilizó para depurar y utilizar correctamente github y poder incorporar las ramas y correr los archivos de forma correcta.
+Para incoporar cambios, escribir código, corregir el término $c_p$ para que sea congruente con la fase gas, corregir el promedio cilíndrico de la densidad ponderandolo por el volumen    y función de PR, además de agregar el término de compresión que faltaba por incorporar T$\beta$. Además, de generar gráficos para el posterior análisis y se agregó a main_pr.jl. También se utilizó para depurar y utilizar correctamente github y poder incorporar las ramas y correr los archivos de forma correcta.
 
 
 ### Uso en la escritura y el formato
@@ -130,7 +139,7 @@ Para incoporar cambios, escribir código y función de PR, además de agregar el
 - Transcripción a Markdown de las ecuaciones de Peng–Robinson.
 - Revisión de la tabla de la sección 3 de README.
 
-Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente la redacción, solo se usó para orden de estructura (que está permitido), para que las tablas se lean correctamente y que tenga sentido la estructura. Los resultados se verificaron un con un visión crítica de la estructura, que tuviera sentido y posteriormente se escribió el resto. En cuanto a las ecuaciones de Peng-Robinson estás son faciles de verificar con el código y literatura debido a la experiencia que poseo en termodinámica, por lo que fue una herramienta útil.
+Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente la redacción, solo se usó para orden de estructura (que está permitido), para que las tablas se lean correctamente y que tenga sentido la estructura. Los resultados se verificaron un con un visión crítica de la estructura, que tuviera sentido y posteriormente se escribió el resto. En cuanto a las ecuaciones de Peng-Robinson estás son faciles de verificar con el código y literatura debido a la experiencia que poseo en termodinámica, por lo que fue una herramienta útil.Las citas también se pudieron comprobar conociendo la estructura correcta de ACS y rectificando los posibles errores de escritura.
   
 
 ### Prompts:
@@ -138,10 +147,12 @@ Esto solo afecto las secciones de README.md y Modelo.md,no afectó directamente 
 - Dame un esquema para escribri modelo.md
 - Dame un pequeño apartado para anotar las ecuaciones de PR.
 - Puedes arreglar mi tabla para que sea formato Markdown y se lea. 
+- Dame la estructura de la últiama sección del readme, con la información que debo escribir.
+- [enlace de ENGIE] cítalo en ACS.
 - Dame la lista de prompts que te hice para pedir ayuda del README y Modelo.
 
 ### Reflexión:
-En general la IA, en especial Claude, sirve mucho para poder generar código en temas que son de conocimiento general, escribe el código y hace buenas anotaciones. También, para soporte en sistemas como git y para depurar código es útil, ya que va directamente a resolver el problema que le planteas. Sin embargo, es importante considerar que por más que siempre se reciba una respuesta, no quiere decir que sea la solución del problema inicial, ahí es cuando entra el criterio del usuario, las respuestas que llegan deben ser verificadas y deben considerar los supuestos y condiciones impuestas. Una limitación clara es que la IA, aún, no puede analizar correctamente el sistema físico, ni el contexto del código base, por lo que tuve que analizar las respuestas y modificar para que sea congruente con el código de Conradie. Otro aspecto importante a considerar es que la IA, suele ser muy general a la hora crear código y crea extensos códigos, una de mis tareas fue reducirlas para quedarme solo con lo esencial y que sea más conciso y fácil de entender. 
+En general la IA, en especial Claude, sirve mucho para poder generar código en temas que son de conocimiento general, escribe el código y hace buenas anotaciones. También, para soporte en sistemas como git y para depurar código es útil, ya que va directamente a resolver el problema que le planteas. Sin embargo, es importante considerar que por más que siempre se reciba una respuesta, no quiere decir que sea la solución del problema inicial, ahí es cuando entra el criterio del usuario, las respuestas que llegan deben ser verificadas y deben considerar los supuestos y condiciones impuestas. Una limitación clara es que la IA, aún, no puede analizar correctamente el sistema físico, ni el contexto del código base, por lo que tuve que analizar las respuestas y modificar para que sea congruente con el código de Conradie. Otro aspecto importante a considerar es que la IA, suele ser muy general a la hora crear código y crea extensos códigos, por ejemplo se crearon funciones externas que pude unificar, una de mis tareas fue reducirlas para quedarme solo con lo esencial y que sea más conciso y fácil de entender. 
 
 Autor y firma: Jorge Begazo
 

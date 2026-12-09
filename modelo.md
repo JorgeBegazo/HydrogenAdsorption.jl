@@ -204,17 +204,13 @@ $$
 
 El modelo permite utilizar dos ecuaciones de estado: la ecuación de gas ideal y la ecuación de Peng–Robinson.
 
-#### 4.4.1. Gas ideal
-
 La ecuación de estado para el hidrógeno ideal es:
 
 $$
 P=\rho\frac{R}{M_{\mathrm{H_2}}}T
 $$
 
-#### 4.4.2. Ecuación de Peng–Robinson
-
-La ecuación de Peng–Robinson se implementa en el archivo `peng_robinson.jl`:
+La ecuación de Peng–Robinson se implementa como:
 
 $$
 P = \frac{RT}{v-b} -
@@ -305,8 +301,7 @@ En el centro del estanque se aplica una condición de simetría radial. En la in
 La pared se modela mediante una ecuación diferencial propia que considera su capacidad de almacenamiento de energía y los intercambios de calor:
 
 $$
-\frac{dT_{\mathrm{wall}}}{dt}
-=
+\frac{dT_{\mathrm{wall}}}{dt} =
 \frac{
 Q_{\mathrm{bed}}-Q_{\mathrm{wall}}
 }{

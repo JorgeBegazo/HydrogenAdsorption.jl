@@ -3,7 +3,7 @@
 
 ## 1. Descripción del sistema físico
 
-Este proyecto implementa un modelo transiente unidimensional en coordenadas radiales para simular la carga de un estanque cilíndrico de hidrógeno que contiene un lecho de carbón activado. El sistema reproduce el modelo de Conradie [1], que desarrolla un ciclo de carga, almacenamiento y descarga para dicho lecho. La implementación se realiza en Julia mediante el paquete `HydrogenAdsorption.jl` y se resuelve como un sistema de ecuaciones diferenciales algebraicas (DAE).
+Este proyecto implementa un modelo transiente unidimensional en coordenadas radiales para simular la carga de un estanque cilíndrico de hidrógeno que contiene un lecho de carbón activado. El sistema reproduce el modelo de Conradie [1], que desarrolla un ciclo de carga, almacenamiento y descarga para dicho lecho. La implementación se realiza en Julia mediante el paquete `HydrogenAdsorption.jl` y se resuelve como un sistema de ecuaciones diferenciales algebraicas (DAE) con el método de líneas.
 
 ![Figura del sistema físico (elaboración propia)](figs_informe/Esquema_sistema_fisico.png)
 

@@ -367,14 +367,6 @@ El sistema DAE se resuelve utilizando IDA, del paquete SUNDIALS. Los parámetros
 | Intervalo de almacenamiento de resultados | 1 s |
 | Tiempo final de simulación | 1042 s |
 
-Una vez resuelto el sistema, se obtienen las siguientes variables:
-
-- Temperatura radial del lecho.
-- Cantidad adsorbida en cada nodo radial.
-- Densidad gaseosa en cada nodo radial.
-- Densidad media global del gas.
-- Presión del estanque.
-- Temperatura de la pared.
 
 
 ## Referencias
